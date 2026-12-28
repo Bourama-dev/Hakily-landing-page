@@ -1,0 +1,25 @@
+# Hakily
+
+> Agence IA et automatisation pour les TPE et PME de tous secteurs. Hakily conçoit des assistants téléphoniques IA, des automatisations métier et des agents IA sur mesure. Une marque d'Axya Group, basée à Orléans (France).
+
+## Offres
+
+- Assistant téléphonique IA (offre prioritaire) : répond aux appels entrants selon les règles de l'entreprise, qualifie la demande, répond aux questions courantes, envoie un SMS récapitulatif et transfère les urgences.
+- Automatisation métier : un automatisme conçu selon le processus et les outils à connecter.
+- Agent IA sur mesure : un agent adapté à un besoin métier défini avec le client.
+
+## Ce que l'assistant ne fait pas
+
+- Pas de démarchage sortant
+- Ne chiffre pas de devis à la place de l'entreprise
+- Ne remplace pas un CRM complet
+
+## Tarifs
+
+Sur devis, selon l'activité et le volume d'appels. L'assistant téléphonique comprend une mise en service puis un abonnement mensuel, sans durée minimale.
+
+## Pages
+
+- [Accueil](https://hakily.fr/) : présentation, fonctionnement, démo vocale, questions fréquentes, prise de rendez-vous
+- [Offres et tarifs](https://hakily.fr/offer)
+- [Axya Group](https://axyagroup.fr/) : le groupe qui porte la marque

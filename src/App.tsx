@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { Link, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Backdrop from './components/Backdrop'
 import usePixelPageView from './hooks/usePixelPageView'
@@ -22,7 +22,18 @@ function ScrollToHash() {
   return null
 }
 
-function AppRoutes() {
+function NotFound() {
+  return (
+    <section className="mx-auto max-w-3xl px-4 pt-36 pb-20 text-center">
+      <h1 className="text-[clamp(34px,4.6vw,52px)] leading-tight font-bold">Page introuvable</h1>
+      <Link to="/" className="mt-8 inline-block underline underline-offset-4 hover:text-blue">
+        Retour à l’accueil
+      </Link>
+    </section>
+  )
+}
+
+function App() {
   usePixelPageView()
 
   return (
@@ -31,6 +42,7 @@ function AppRoutes() {
       <ScrollToHash />
       <main className="pb-20 md:pb-0">
         <Routes>
+          <Route path="*" element={<NotFound />} />
           <Route path="/" element={<VSL />} />
           <Route path="/confirmation" element={<Confirmation />} />
           <Route path="/offer" element={<Offer />} />
@@ -41,14 +53,6 @@ function AppRoutes() {
       </main>
       <SiteFooter />
     </>
-  )
-}
-
-function App() {
-  return (
-    <BrowserRouter>
-      <AppRoutes />
-    </BrowserRouter>
   )
 }
 
