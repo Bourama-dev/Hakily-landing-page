@@ -5,25 +5,11 @@ import Header from '../components/Header'
 import Section, { SectionHead } from '../components/Section'
 import DimensionDivider from '../components/DimensionDivider'
 import PricingSection from '../components/PricingSection'
-import FAQ, { type FAQItem } from '../components/FAQ'
+import FAQ from '../components/FAQ'
+import { offerFaq } from '../data/faq'
 import StickyCTA from '../components/StickyCTA'
 import CalendlyInlineWidget from '../components/CalendlyInlineWidget'
 import { LiveAgentCall } from '../components/LiveAgentCall'
-
-const offerFaq: FAQItem[] = [
-  {
-    question: 'Combien de minutes sont incluses dans l’offre téléphonique ?',
-    answer: 'Les minutes incluses sont définies avec toi au cadrage, selon ton volume d’appels. Au-delà, chaque minute supplémentaire est facturée séparément.',
-  },
-  {
-    question: 'Y a-t-il une durée minimale ?',
-    answer: 'Non. L’offre de l’assistant téléphonique IA ne prévoit pas de durée minimale.',
-  },
-  {
-    question: 'Les autres prestations ont-elles un prix fixe ?',
-    answer: 'Non. Les automatisations métier et agents IA complètent la solution selon ton besoin. Le périmètre et le tarif sont définis ensemble après étude de tes processus et outils.',
-  },
-]
 
 const ease = [0.2, 0.7, 0.2, 1] as const
 
@@ -43,7 +29,7 @@ function Offer() {
             <b>TPE &amp; PME</b> · ARTISANS, BTP, SERVICES
           </span>
           <h1 className="text-[clamp(38px,5vw,62px)] leading-[1.04] font-bold tracking-[-0.03em]">
-            Une solution <span className="grad-text">adaptée à ton activité</span>
+            Le prix de ton assistant téléphonique IA, <span className="grad-text">adapté à ton activité</span>
           </h1>
           <p className="max-w-2xl text-[clamp(17px,1.6vw,20px)] leading-relaxed text-mist">
             L’assistant téléphonique IA est notre offre prioritaire pour les TPE &amp; PME qui ne peuvent pas toujours

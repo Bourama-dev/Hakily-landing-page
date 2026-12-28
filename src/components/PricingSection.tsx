@@ -9,18 +9,21 @@ const offers = [
     title: 'Assistant téléphonique IA',
     description: 'L’offre prioritaire pour répondre aux appels entrants quand tu ne peux pas décrocher.',
     featured: true,
+    more: null,
   },
   {
     icon: <Workflow className="h-6 w-6" />,
     title: 'Automatisation métier',
     description: 'Un automatisme conçu selon le processus et les outils à connecter.',
     featured: false,
+    more: { to: '/automatisation-ia', label: 'Voir des exemples d’automatisations' },
   },
   {
     icon: <Bot className="h-6 w-6" />,
     title: 'Agent IA sur mesure',
     description: 'Un agent adapté à un besoin métier défini ensemble.',
     featured: false,
+    more: null,
   },
 ]
 
@@ -93,6 +96,11 @@ function PricingSection() {
             ) : (
               <>
                 <p className="relative mt-4 text-[16px] leading-relaxed text-ink/85">{offer.description}</p>
+                {offer.more && (
+                  <Link to={offer.more.to} className="relative mt-3 text-[15px] font-medium text-blue underline underline-offset-4">
+                    {offer.more.label}
+                  </Link>
+                )}
                 <p className="relative mt-6 border-t border-stroke pt-6 text-[15px] leading-relaxed text-mist">
                   Périmètre et tarif définis ensemble après étude du besoin. Des frais récurrents peuvent s’appliquer si
                   l’hébergement, la supervision ou la maintenance le nécessitent.
