@@ -6,6 +6,8 @@ import VSL from './pages/VSL'
 import Confirmation from './pages/Confirmation'
 import Offer from './pages/Offer'
 import CompanyInfo from './pages/CompanyInfo'
+import ServicePage from './pages/ServicePage'
+import { servicePages } from './data/servicePages'
 import SiteFooter from './components/SiteFooter'
 
 function ScrollToHash() {
@@ -46,6 +48,9 @@ function App() {
           <Route path="/" element={<VSL />} />
           <Route path="/confirmation" element={<Confirmation />} />
           <Route path="/offer" element={<Offer />} />
+          {servicePages.map((page) => (
+            <Route key={page.path} path={page.path} element={<ServicePage page={page} />} />
+          ))}
           <Route path="/mentions-legales" element={<CompanyInfo kind="mentions" />} />
           <Route path="/confidentialite" element={<CompanyInfo kind="privacy" />} />
           <Route path="/conditions" element={<CompanyInfo kind="terms" />} />

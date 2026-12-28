@@ -29,21 +29,43 @@ const services = ['Assistant téléphonique IA', 'Automatisation métier', 'Agen
   provider: { '@id': `${BASE}/#organisation` },
 }))
 
+const { render, servicePages, homeFaq, offerFaq } = await import(pathToFileURL(path.join(SSR, 'entry-server.js')).href)
+
+const faqSchema = (items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+})
+
 const pages = [
   {
     url: '/',
     title: 'Hakily | Assistant téléphonique IA pour TPE et PME',
     description:
       'Hakily répond aux appels de ton entreprise, qualifie les demandes et t’envoie un SMS récapitulatif. Automatisations et agents IA sur mesure pour TPE et PME.',
-    jsonLd: [organization, ...services],
+    jsonLd: [organization, ...services, faqSchema(homeFaq)],
   },
   {
     url: '/offer',
-    title: 'Offres et tarifs sur devis | Hakily',
+    title: 'Prix d’un assistant téléphonique IA pour TPE et PME | Hakily',
     description:
-      'Assistant téléphonique IA sans durée minimale, automatisations métier et agents IA : une prestation composée selon ton activité et ton volume d’appels.',
-    jsonLd: [organization, ...services],
+      'Comment est fixé le prix d’un assistant téléphonique IA : mise en service, abonnement mensuel, minutes incluses selon tes appels. Sur devis, sans durée minimale.',
+    jsonLd: [organization, ...services, faqSchema(offerFaq)],
   },
+  ...servicePages.map((p) => ({
+    url: p.path,
+    title: p.seoTitle,
+    description: p.seoDescription,
+    jsonLd: [
+      organization,
+      { '@context': 'https://schema.org', '@type': 'Service', name: p.service, description: p.seoDescription, url: BASE + p.path, provider: { '@id': `${BASE}/#organisation` } },
+      faqSchema(p.faq),
+    ],
+  })),
   { url: '/confirmation', title: 'Rendez-vous confirmé | Hakily', noindex: true },
   // À repasser en indexable dès que les vraies informations légales sont renseignées
   { url: '/mentions-legales', title: 'Mentions légales | Hakily', noindex: true },
@@ -74,7 +96,6 @@ function head({ url, title, description, noindex, jsonLd = [] }) {
   return tags.join('\n    ')
 }
 
-const { render } = await import(pathToFileURL(path.join(SSR, 'entry-server.js')).href)
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8')
 for (const marker of ['<!--seo-->', '<!--app-->']) {
   if (!template.includes(marker)) throw new Error(`Repère ${marker} absent de index.html`)

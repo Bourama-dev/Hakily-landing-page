@@ -3,6 +3,9 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import App from './App.tsx'
 
+export { servicePages } from './data/servicePages'
+export { homeFaq, offerFaq } from './data/faq'
+
 export function render(url: string) {
   return renderToString(
     <StrictMode>

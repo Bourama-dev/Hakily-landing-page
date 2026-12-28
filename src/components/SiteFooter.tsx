@@ -23,6 +23,8 @@ function SiteFooter() {
           <ul className="flex flex-col gap-2.5 text-[16px]">
             <li><Link className="hover:text-blue" to="/#fonctionnement">Fonctionnement</Link></li>
             <li><Link className="hover:text-blue" to="/offer">Offres et tarifs</Link></li>
+            <li><Link className="hover:text-blue" to="/automatisation-ia">Automatisation IA</Link></li>
+            <li><Link className="hover:text-blue" to="/assistant-telephonique-conciergerie">Assistant pour conciergeries</Link></li>
             <li><Link className="hover:text-blue" to="/#demo">Démo vocale</Link></li>
             <li><Link className="hover:text-blue" to="/#booking">Contact / rendez-vous</Link></li>
           </ul>
